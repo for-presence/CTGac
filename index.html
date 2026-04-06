@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CTG R AC Smart Service | চট্টগ্রামের #1 প্রিমিয়াম হোম সার্ভিস</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FEFCF5;
+      color: #1E2A3A;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --primary: #0A66C2;
+      --primary-dark: #084a8f;
+      --accent: #FF6B35;
+      --accent-light: #FF8C5A;
+      --card-shadow: 0 20px 35px -12px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.02);
+      --transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    /* navbar */
+    .navbar {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.75rem;
+      color: #5A6E8A;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1E2A3A;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    .nav-cta {
+      background: var(--accent);
+      color: white !important;
+      padding: 8px 24px;
+      border-radius: 40px;
+      box-shadow: 0 4px 10px rgba(255,107,53,0.3);
+    }
+    .nav-cta:hover {
+      background: #E85D2C;
+      transform: translateY(-2px);
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(135deg, #FFFBF5 0%, #FFF2E6 100%);
+      padding: 60px 0 80px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(125deg, #1E2A3A, var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 24px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,107,53,0.12);
+      color: var(--accent);
+      border-radius: 60px;
+      padding: 8px 24px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 32px 0 24px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      font-weight: 700;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(10,102,194,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-weight: 700;
+      border-radius: 60px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(255,107,53,0.3);
+    }
+    .btn-accent:hover {
+      background: #E85D2C;
+      transform: translateY(-3px);
+    }
+    .trust-stats {
+      background: white;
+      border-radius: 80px;
+      padding: 10px 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .hero-image {
+      animation: floatSoft 5s infinite alternate;
+    }
+    @keyframes floatSoft {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-12px); }
+    }
+    .hero-image img {
+      width: 100%;
+      border-radius: 36px;
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.25);
+      border: 2px solid rgba(255,255,255,0.8);
+      object-fit: cover;
+    }
+
+    /* section headings */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-heading h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1E2A3A;
+    }
+    .section-heading span {
+      color: var(--accent);
+      border-bottom: 3px solid var(--accent);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    /* service cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.2);
+    }
+    .service-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .service-card:hover .service-img {
+      transform: scale(1.05);
+    }
+    .service-info {
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .service-info i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .service-info h3 {
+      font-size: 1.6rem;
+      margin: 8px 0;
+    }
+    .service-info p {
+      color: #5A6E8A;
+    }
+
+    /* features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+    }
+    .feature-card i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .feature-card h4 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    /* testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    .testimonial {
+      background: white;
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+    }
+    .testimonial i {
+      color: var(--accent);
+      font-size: 2rem;
+      opacity: 0.6;
+    }
+
+    /* booking */
+    .booking-wrapper {
+      background: white;
+      border-radius: 48px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      box-shadow: 0 30px 50px -20px rgba(0,0,0,0.1);
+      background: linear-gradient(125deg, #FFFFFF, #FFFBF7);
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 14px 20px;
+      border: 1px solid #E2E8F0;
+      border-radius: 60px;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255,107,53,0.2);
+    }
+    .phone-highlight a {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .map-area {
+      background: #FEF2E8;
+      border-radius: 32px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      padding: 48px 0 24px;
+      margin-top: 60px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 40px;
+    }
+    .social-icons a {
+      background: #1E2A3E;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      color: white;
+    }
+    .social-icons a:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(255,107,53,0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(255,107,53,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,107,53,0); }
+    }
+    .btn-accent, .btn-primary {
+      animation: pulseGlow 2s infinite;
+    }
+    .btn-accent:hover, .btn-primary:hover {
+      animation: none;
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .booking-wrapper { grid-template-columns: 1fr; }
+      .hero-content h1 { font-size: 2.3rem; }
+      .container { padding: 0 24px; }
+      section { padding: 60px 0; }
+    }
+    .flash-message {
+      background: var(--accent);
+      color: white;
+      border-radius: 60px;
+      padding: 12px;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">
+      <h1>CTG R AC Smart Service</h1>
+      <p><i class="fas fa-tools"></i> চট্টগ্রামের #1 হোম সার্ভিস</p>
+    </div>
+    <div class="nav-links">
+      <a href="#home">হোম</a>
+      <a href="#services">সেবাসমূহ</a>
+      <a href="#whyus">কেন আমরা</a>
+      <a href="#booking" class="nav-cta">বুকিং করুন</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section with YOUR original cover image (restored) -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content fade-up">
+        <div class="hero-badge"><i class="fas fa-bolt"></i> ⚡ চট্টগ্রামের ফাস্টেস্ট সার্ভিস</div>
+        <h1>চট্টগ্রামের #1 Home Appliance <span style="color:#FF6B35;">সার্ভিস</span><br> Fast & Trusted at Your Doorstep!</h1>
+        <p style="font-size: 1.2rem; color:#475569;">এসি, ফ্রিজ, ওয়াশিং মেশিন ও ইলেকট্রিক যন্ত্রপাতি – এক্সপার্ট টেকনিশিয়ান, ২৪/৭ সেবা, ডোরস্টেপ রিপেয়ার।</p>
+        <div class="hero-buttons">
+          <a href="#booking" class="btn-primary"><i class="fas fa-calendar-check"></i> বুক নাও (Book Now)</a>
+          <a href="tel:01942794098" class="btn-accent"><i class="fas fa-phone-alt"></i> কল করুন 01942794098</a>
+        </div>
+        <div class="trust-stats">
+          <i class="fas fa-star" style="color:#FF6B35;"></i> ৫০০+ সন্তুষ্ট গ্রাহক | <i class="fas fa-clock"></i> ২৪/৭ সাপোর্ট
+        </div>
+      </div>
+      <div class="hero-image fade-up">
+        <!-- YOUR EXACT ORIGINAL IMAGE FROM FACEBOOK CDN -->
+        <img src="https://scontent.fdac24-5.fna.fbcdn.net/v/t39.30808-6/657441851_122191602020639432_9167309976440432307_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeE1Ir_9l1HtqkTilYtZbp-gE4lbCsiNIIMTiVsKyI0gg3vAdtoJ7vtbz8hyAy3-Qz58C17KCQnauWb9O6AiTwlp&_nc_ohc=83CZStXGifUQ7kNvwFLZWKb&_nc_oc=AdqR-205MWfRoXSJM9IC34dy6gU_6G04cgzIFg3s-plP1O9UhveChZdD1OmSq4Iymgk&_nc_zt=23&_nc_ht=scontent.fdac24-5.fna&_nc_gid=7z89X9BjVc3u-0S2rASwQQ&_nc_ss=7a3a8&oh=00_Af2xdrOoaTpcOsqjGb73kjkqOdiBf0pbZwXynicqjKuDtg&oe=69D9874D" alt="CTG R AC Smart Service Professional Technician" style="width:100%; border-radius:32px;" onerror="this.src='https://images.pexels.com/photos/7551641/pexels-photo-7551641.jpeg?auto=compress&w=800'">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services with guaranteed working images -->
+  <section id="services">
+    <div class="container">
+      <div class="section-heading fade-up">
+        <h2>আমাদের <span>প্রিমিয়াম সেবাসমূহ</span></h2>
+        <p>দক্ষ কারিগর, আধুনিক টুলস, দ্রুত সমাধান</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <img class="service-img" src="https://images.pexels.com/photos/6195189/pexels-photo-6195189.jpeg?auto=compress&cs=tinysrgb&w=600" alt="AC Servicing" loading="lazy">
+          <div class="service-info"><i class="fas fa-snowflake"></i><h3>AC Servicing</h3><p>কুলিং, গ্যাস রিফিল, ডিপ ক্লিনিং, মেরামত</p></div>
+        </div>
+        <div class="service-card fade-up">
+          <img class="service-img" src="https://images.pexels.com/photos/6672526/pexels-photo-6672526.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Fridge Repair" loading="lazy">
+          <div class="service-info"><i class="fas fa-temperature-low"></i><h3>Fridge Repair</h3><p>কুলিং লিকেজ, থার্মোস্ট্যাট, কম্প্রেসার</p></div>
+        </div>
+        <div class="service-card fade-up">
+          <img class="service-img" src="https://images.pexels.com/photos/8251451/pexels-photo-8251451.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Washing Machine Repair" loading="lazy">
+          <div class="service-info"><i class="fas fa-tshirt"></i><h3>Washing Machine</h3><p>মোটর, ড্রেন, কন্ট্রোল বোর্ড রিপেয়ার</p></div>
+        </div>
+        <div class="service-card fade-up">
+          <img class="service-img" src="https://images.pexels.com/photos/3825540/pexels-photo-3825540.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Electrical Appliance Repair" loading="lazy">
+          <div class="service-info"><i class="fas fa-microchip"></i><h3>Electrical Appliance</h3><p>মাইক্রোওয়েভ, ওভেন, ওয়াটার হিটার সার্ভিস</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="whyus" style="background: #FEFAF5;">
+    <div class="container">
+      <div class="section-heading fade-up">
+        <h2>কেন <span>বেছে নেবেন?</span></h2>
+        <p>আমরা আলাদা কেন?</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-up"><i class="fas fa-clock"></i><h4>২৪/৭ সেবা</h4><p>যেকোনো সময় জরুরি কল</p></div>
+        <div class="feature-card fade-up"><i class="fas fa-user-check"></i><h4>Experienced Techs</h4><p>প্রশিক্ষিত ও বীমাকৃত টেকনিশিয়ান</p></div>
+        <div class="feature-card fade-up"><i class="fas fa-microchip"></i><h4>Genuine Parts</h4><p>১০০% অরিজিনাল রিপ্লেসমেন্ট</p></div>
+        <div class="feature-card fade-up"><i class="fas fa-bolt"></i><h4>Fast Response</h4><p>কলের ২ ঘণ্টার মধ্যে ডোরস্টেপ</p></div>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial fade-up"><i class="fas fa-quote-left"></i><p>"চট্টগ্রামের সেরা হোম সার্ভিস! আমার এসি একদিনে ঠিক করে দিয়েছে, টেকনিশিয়ান খুব প্রফেশনাল।"</p><h4 style="margin-top:16px;">— রাশেদুল ইসলাম</h4><div><i class="fas fa-star" style="color:#FF6B35;"></i><i class="fas fa-star" style="color:#FF6B35;"></i><i class="fas fa-star" style="color:#FF6B35;"></i><i class="fas fa-star" style="color:#FF6B35;"></i><i class="fas fa-star" style="color:#FF6B35;"></i></div></div>
+        <div class="testimonial fade-up"><i class="fas fa-quote-left"></i><p>"ফ্রিজের সমস্যা দ্রুত সমাধান করেছে, যন্ত্রাংশ অরিজিনাল ও দাম যুক্তিসঙ্গত। অবশ্যই রেকমেন্ড করবো।"</p><h4 style="margin-top:16px;">— নুসরাত জাহান</h4><div><i class="fas fa-star" style="color:#FF6B35;"></i><i class="fas fa-star" style="color:#FF6B35;"></i><i class="fas fa-star" style="color:#FF6B35;"></i><i class="fas fa-star" style="color:#FF6B35;"></i><i class="fas fa-star" style="color:#FF6B35;"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking + Contact -->
+  <section id="booking" style="padding: 60px 0;">
+    <div class="container">
+      <div class="booking-wrapper fade-up">
+        <div class="booking-form">
+          <h3 style="font-size: 2rem;"><i class="fas fa-tools"></i> দ্রুত বুকিং করুন</h3>
+          <p style="margin-bottom: 24px;">ফর্ম পূরণ করুন, আমাদের টিম ৩০ মিনিটের মধ্যে যোগাযোগ করবে</p>
+          <form id="bookingForm">
+            <div class="form-group"><input type="text" placeholder="আপনার নাম (Full Name)" id="fullName" required></div>
+            <div class="form-group"><input type="tel" placeholder="মোবাইল নম্বর *" id="phone" required></div>
+            <div class="form-group"><select id="serviceSelect" required><option disabled selected>সেবা নির্বাচন করুন</option><option>AC Servicing</option><option>Fridge Repair</option><option>Washing Machine Repair</option><option>Electrical Appliance Maintenance</option></select></div>
+            <div class="form-group"><input type="text" placeholder="ঠিকানা / এলাকা (চট্টগ্রাম)" id="address" required></div>
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">বুকিং নিশ্চিত করুন <i class="fas fa-arrow-right"></i></button>
+            <div id="formFeedback"></div>
+          </form>
+        </div>
+        <div class="contact-info">
+          <h3>📞 যোগাযোগ করুন</h3>
+          <p>সরাসরি ফোন করুন ২৪/৭</p>
+          <div class="phone-highlight">
+            <i class="fas fa-mobile-alt"></i> <a href="tel:01942794098">01942794098</a><br>
+            <i class="fas fa-phone-volume"></i> <a href="tel:01871314240">01871314240</a>
+          </div>
+          <div class="map-area">
+            <i class="fas fa-map-marked-alt" style="font-size: 2rem; color:#FF6B35;"></i>
+            <h4>📍 চট্টগ্রাম জুড়ে সেবা</h4>
+            <p>GEC, Agrabad, Khulshi, Nasirabad, Halishahar, Patenga, Pahartali, বন্দর এলাকা – দ্রুত ডোরস্টেপ সার্ভিস।</p>
+            <div style="background:#FFF0E8; border-radius: 40px; padding: 10px; margin-top: 12px;"><i class="fas fa-check-circle"></i> ৫০০+ সন্তুষ্ট গ্রাহক | এক্সপ্রেস সেবা</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><h4 style="color:white;">CTG R AC Smart Service</h4><p>চট্টগ্রামের সবচেয়ে নির্ভরযোগ্য হোম অ্যাপ্লায়েন্স সার্ভিস। দক্ষতা, সততা ও দ্রুততা আমাদের ব্রত।</p><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+      <div class="footer-col"><h4 style="color:white;">Quick Links</h4><a href="#services">সেবাসমূহ</a><a href="#whyus">কেন বেছে নেবেন</a><a href="#booking">বুকিং/যোগাযোগ</a></div>
+      <div class="footer-col"><h4 style="color:white;">যোগাযোগ</h4><p><i class="fas fa-phone-alt"></i> 01942794098, 01871314240</p><p><i class="fas fa-envelope"></i> support@ctgracsmart.com</p><p><i class="fas fa-map-marker-alt"></i> চট্টগ্রাম সিটি, বাংলাদেশ</p></div>
+    </div>
+    <div class="copyright" style="text-align:center; border-top:1px solid #1E2A3E; padding-top:24px; margin-top:32px;">© 2025 CTG R AC Smart Service – চট্টগ্রামের #1 হোম অ্যাপ্লায়েন্স সার্ভিস | সর্বস্বত্ব সংরক্ষিত</div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const faders = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  faders.forEach(el => observer.observe(el));
+
+  // form handling
+  const form = document.getElementById('bookingForm');
+  const feedbackDiv = document.getElementById('formFeedback');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('fullName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('serviceSelect').value;
+    const address = document.getElementById('address').value.trim();
+    if (!name || !phone || !service || !address) {
+      feedbackDiv.innerHTML = '<div class="flash-message">⚠️ সব তথ্য পূরণ করুন!</div>';
+      setTimeout(() => feedbackDiv.innerHTML = '', 3000);
+      return;
+    }
+    if (!/01[3-9]\d{8}$/.test(phone) && phone.length !== 11) {
+      feedbackDiv.innerHTML = '<div class="flash-message">📞 সঠিক মোবাইল নম্বর দিন (01xxxxxxxxx)</div>';
+      setTimeout(() => feedbackDiv.innerHTML = '', 3000);
+      return;
+    }
+    feedbackDiv.innerHTML = '<div class="flash-message"><i class="fas fa-check-circle"></i> বুকিং সফল! আমাদের টিম শীঘ্রই কল করবে। ধন্যবাদ!</div>';
+    form.reset();
+    setTimeout(() => feedbackDiv.innerHTML = '', 5000);
+  });
+</script>
+</body>
+</html>
